@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<uml:Model xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://www.omg.org/spec/UML/20110707" name="Model">
+  <packagedElement xmi:type="uml:Interaction" name="Интеграция_АСУ_ЕИРЦ_3_0_и_1_0" xmi:id="9d16d299-ce7c-4a4d-8458-ea00d4a2eb44">
+    <lifeline xmi:id="eff1add9-e104-42f5-95ce-a26240f34843" name="Пользователь" />
+    <lifeline xmi:id="0efa44ba-af19-4194-8cf6-7e16613dd1b2" name="Сервис интеграций на стороне АСУ ЕИРЦ 3.0" />
+    <lifeline xmi:id="8866f842-98b1-4e00-884e-aea58dc6ef67" name="Сервис Web на стороне АСУ ЕИРЦ 3.0" />
+    <lifeline xmi:id="936b3218-18db-43b1-83e0-8c91949bd84e" name="PostgerSQL АСУ ЕИРЦ 3.0" />
+    <lifeline xmi:id="75c7a78c-ed71-4b53-bed1-ed744958be50" name="Kafka кластер" />
+    <lifeline xmi:id="6c5547ae-61ba-4d91-aca8-1a79edb9482a" name="ClickHouse на стороне АСУ ЕИРЦ 3.0" />
+    <lifeline xmi:id="3eb1e3b8-784d-444d-a7f4-1e572e26d805" name="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" />
+    <lifeline xmi:id="1739e8bb-d702-4b9a-b55f-465a4f32c79a" name="Файловое хранилище MinIO на стороне АСУ ЕИРЦ 3.0" />
+    <lifeline xmi:id="58b552ed-9189-42ae-9f11-b6946d5fa394" name="АСУ ЕИРЦ 1.0" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="c5fb12b5-3c01-428a-b54a-aebf540eadbf" covered="eff1add9-e104-42f5-95ce-a26240f34843" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="d43217e4-ba50-4b42-866c-dbd93b54bd05" covered="8866f842-98b1-4e00-884e-aea58dc6ef67" />
+    <message xmi:id="31143bbb-f565-4c74-9ad7-55ddd957887b" name="Совершает операцию на интерфейсе" messageSort="synchCall" sendEvent="c5fb12b5-3c01-428a-b54a-aebf540eadbf" receiveEvent="d43217e4-ba50-4b42-866c-dbd93b54bd05" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="9e146bbe-ca87-4f1f-9ca8-b3780bcac65b" covered="8866f842-98b1-4e00-884e-aea58dc6ef67" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="d5bb7c49-b49b-4536-80de-365804b4d80f" covered="936b3218-18db-43b1-83e0-8c91949bd84e" />
+    <message xmi:id="648d919b-f67f-48af-bdb9-ed5d0ab76a38" name="Передача данных в БД" messageSort="synchCall" sendEvent="9e146bbe-ca87-4f1f-9ca8-b3780bcac65b" receiveEvent="d5bb7c49-b49b-4536-80de-365804b4d80f" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="907dccf8-cf2a-43ec-a767-7f6c509fc9ff" covered="936b3218-18db-43b1-83e0-8c91949bd84e" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="df70becf-f0ba-4bfb-8841-6e2c42649845" covered="8866f842-98b1-4e00-884e-aea58dc6ef67" />
+    <message xmi:id="d0338520-dd1b-46e6-a373-96f797b86035" name="Сохранение изменений" messageSort="synchCall" sendEvent="907dccf8-cf2a-43ec-a767-7f6c509fc9ff" receiveEvent="df70becf-f0ba-4bfb-8841-6e2c42649845" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="584b9d0a-a577-4b98-b8ce-329e013a1b6c" covered="0efa44ba-af19-4194-8cf6-7e16613dd1b2" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="5690690b-ba8c-4d28-806c-1a35e5eb91b5" covered="8866f842-98b1-4e00-884e-aea58dc6ef67" />
+    <message xmi:id="0fefe6af-9247-46de-bb3b-66cdbd2b4169" name="Отправка данных через брокер" messageSort="synchCall" sendEvent="584b9d0a-a577-4b98-b8ce-329e013a1b6c" receiveEvent="5690690b-ba8c-4d28-806c-1a35e5eb91b5" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="9837a50c-8c89-42a3-9598-e15ae93b5173" covered="8866f842-98b1-4e00-884e-aea58dc6ef67" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="6d48bdb6-a4c6-483d-a9de-69afcb717b36" covered="75c7a78c-ed71-4b53-bed1-ed744958be50" />
+    <message xmi:id="1e721701-b016-440b-937a-69290b4935f6" name="Публикация файла с событием в топик {module}_event_sync" messageSort="synchCall" sendEvent="9837a50c-8c89-42a3-9598-e15ae93b5173" receiveEvent="6d48bdb6-a4c6-483d-a9de-69afcb717b36" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="105716eb-67a1-4ae6-bb25-d2c2c5c7b363" covered="8866f842-98b1-4e00-884e-aea58dc6ef67" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="a181f90e-ccdc-4378-851a-834a92ee4e3f" covered="75c7a78c-ed71-4b53-bed1-ed744958be50" />
+    <message xmi:id="edd2a9e2-d1c8-4d21-bf6d-35811ef106c4" name="Публикация файла с событием в общий топик event_sync" messageSort="synchCall" sendEvent="105716eb-67a1-4ae6-bb25-d2c2c5c7b363" receiveEvent="a181f90e-ccdc-4378-851a-834a92ee4e3f" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="e757e6af-ee89-4b8b-883d-968e94dd554f" covered="75c7a78c-ed71-4b53-bed1-ed744958be50" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="2d3fbdf1-9e48-451c-9823-1ba5410389c2" covered="6c5547ae-61ba-4d91-aca8-1a79edb9482a" />
+    <message xmi:id="8f9a685d-3c71-47fc-920c-d459bebcea5f" name="Прослушивание топика event_sync" messageSort="synchCall" sendEvent="e757e6af-ee89-4b8b-883d-968e94dd554f" receiveEvent="2d3fbdf1-9e48-451c-9823-1ba5410389c2" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="775b3e50-58ec-4ed8-aaa2-619fa7c22c1b" covered="75c7a78c-ed71-4b53-bed1-ed744958be50" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="7ddc3596-e6ef-433e-ab5d-aa15a5a2508a" covered="6c5547ae-61ba-4d91-aca8-1a79edb9482a" />
+    <message xmi:id="27f7a22e-718b-4c74-adca-49f40c540acc" name="Прослушивание топика event_status" messageSort="synchCall" sendEvent="775b3e50-58ec-4ed8-aaa2-619fa7c22c1b" receiveEvent="7ddc3596-e6ef-433e-ab5d-aa15a5a2508a" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="c165bb6e-eaf9-407c-bc1e-81a8e85365cc" covered="75c7a78c-ed71-4b53-bed1-ed744958be50" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="e42a8674-e004-430f-818d-dfc3da6a70bd" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <message xmi:id="5b35f3b8-7b85-4673-9cd9-d3d6da319f5b" name="Прослушивание топиков event_sync, event_status" messageSort="synchCall" sendEvent="c165bb6e-eaf9-407c-bc1e-81a8e85365cc" receiveEvent="e42a8674-e004-430f-818d-dfc3da6a70bd" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="cedf4fba-cb54-4a76-ba4c-ebe4008b3904" covered="6c5547ae-61ba-4d91-aca8-1a79edb9482a" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="5631beed-4b5b-49c0-9ece-e652e9dce9c2" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <message xmi:id="a7e5c904-35d7-4866-abad-04da411e7461" name="Обращение в БД для сбора измененных данных" messageSort="synchCall" sendEvent="cedf4fba-cb54-4a76-ba4c-ebe4008b3904" receiveEvent="5631beed-4b5b-49c0-9ece-e652e9dce9c2" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="eba75fb9-3e91-4fff-8ec3-41cc8e701c0a" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="e47e0ce6-7116-405a-8760-5ced30cf9070" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <message xmi:id="52af0b9f-f0f0-4065-9844-82a681e39d23" name="Сбор сообщения на основе события" messageSort="synchCall" sendEvent="eba75fb9-3e91-4fff-8ec3-41cc8e701c0a" receiveEvent="e47e0ce6-7116-405a-8760-5ced30cf9070" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="5dcbb112-bab0-4843-8a2e-9200c440b837" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="5057ee13-e9ed-4df2-a6d9-94d0aded83c3" covered="1739e8bb-d702-4b9a-b55f-465a4f32c79a" />
+    <message xmi:id="4da858f0-eade-4697-9521-7cfb9e36347d" name="Сохранение сформированного сообщения в бакете" messageSort="synchCall" sendEvent="5dcbb112-bab0-4843-8a2e-9200c440b837" receiveEvent="5057ee13-e9ed-4df2-a6d9-94d0aded83c3" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="a59a0be8-d056-4ac1-8c93-06a729602fea" covered="1739e8bb-d702-4b9a-b55f-465a4f32c79a" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="d2205072-aef7-4630-add4-e4adb603931b" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <message xmi:id="7e420b24-52bd-440f-b818-da65db543ca4" name="Отправка пути к файлу" messageSort="reply" sendEvent="a59a0be8-d056-4ac1-8c93-06a729602fea" receiveEvent="d2205072-aef7-4630-add4-e4adb603931b" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="116f932f-c789-4d6b-95b6-ba78f6f29425" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="a3294a07-73de-495d-b01c-720304937e1b" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <message xmi:id="98253c2d-0311-4bd9-9ee5-0ab2a583311d" name="Сохранение записи в таблице message_log" messageSort="synchCall" sendEvent="116f932f-c789-4d6b-95b6-ba78f6f29425" receiveEvent="a3294a07-73de-495d-b01c-720304937e1b" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="8b84f5d0-3bd6-4997-a486-d7ffa7018ba2" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="fc1bb2d0-beb7-4557-8f91-5ae055764eab" covered="75c7a78c-ed71-4b53-bed1-ed744958be50" />
+    <message xmi:id="16032422-2c7e-4f8f-8c1d-60c789124652" name="Публикация сообщения в топик" messageSort="synchCall" sendEvent="8b84f5d0-3bd6-4997-a486-d7ffa7018ba2" receiveEvent="fc1bb2d0-beb7-4557-8f91-5ae055764eab" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="e9be9242-cbc1-4778-bf5d-738c384e41d2" covered="75c7a78c-ed71-4b53-bed1-ed744958be50" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="f7f18855-61ae-40f7-8796-9c140c3f624a" covered="58b552ed-9189-42ae-9f11-b6946d5fa394" />
+    <message xmi:id="89ad9c52-753c-45e5-a929-e598408ac41f" name="Прослушивание топика" messageSort="synchCall" sendEvent="e9be9242-cbc1-4778-bf5d-738c384e41d2" receiveEvent="f7f18855-61ae-40f7-8796-9c140c3f624a" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="f3f9ab12-631e-4ab3-a160-24807febc25d" covered="58b552ed-9189-42ae-9f11-b6946d5fa394" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="34a96a6e-36ee-4fbf-bb4b-9ff9d2f06464" covered="58b552ed-9189-42ae-9f11-b6946d5fa394" />
+    <message xmi:id="82de585e-a39e-4493-ab33-93acd626c678" name="Обработка сообщения" messageSort="synchCall" sendEvent="f3f9ab12-631e-4ab3-a160-24807febc25d" receiveEvent="34a96a6e-36ee-4fbf-bb4b-9ff9d2f06464" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="ac284db9-9772-4de1-842a-d09aec3accec" covered="58b552ed-9189-42ae-9f11-b6946d5fa394" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="47ed1048-c121-41e3-9a43-2594303823bc" covered="75c7a78c-ed71-4b53-bed1-ed744958be50" />
+    <message xmi:id="f2f81885-6245-4cbb-a81b-d9f6ba30fee0" name="Отправка ответного сообщения в топики для ответов" messageSort="synchCall" sendEvent="ac284db9-9772-4de1-842a-d09aec3accec" receiveEvent="47ed1048-c121-41e3-9a43-2594303823bc" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="5454d474-fcab-4ea8-ba21-306f6641b31a" covered="75c7a78c-ed71-4b53-bed1-ed744958be50" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="0cd83041-ed5f-4608-abc9-abc5d9c567e3" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <message xmi:id="1c9fde39-124d-49be-92a8-87425301f541" name="Прослушивание топика для ответных сообщений" messageSort="synchCall" sendEvent="5454d474-fcab-4ea8-ba21-306f6641b31a" receiveEvent="0cd83041-ed5f-4608-abc9-abc5d9c567e3" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="e81b6683-6b04-4884-90c5-d80904273ab9" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="7d99857c-3ecb-4dd3-992c-c90b304eec19" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <message xmi:id="5765ab52-10b2-42e4-81e9-1fb8447c1fdc" name="Обработка сообщения" messageSort="synchCall" sendEvent="e81b6683-6b04-4884-90c5-d80904273ab9" receiveEvent="7d99857c-3ecb-4dd3-992c-c90b304eec19" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="f034b7a4-b40b-413f-ad24-fa6e99d1c69c" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <fragment xmi:type="uml:OccurrenceSpecification" xmi:id="93a7d6d7-ce9b-47a5-a0de-278d89f2f08e" covered="3eb1e3b8-784d-444d-a7f4-1e572e26d805" />
+    <message xmi:id="734d3211-edc8-424f-b612-3138cda18f37" name="Сохранение записи в таблицу ответов" messageSort="synchCall" sendEvent="f034b7a4-b40b-413f-ad24-fa6e99d1c69c" receiveEvent="93a7d6d7-ce9b-47a5-a0de-278d89f2f08e" />
+  </packagedElement>
+</uml:Model>

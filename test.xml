@@ -1,0 +1,49 @@
+<sequence name="Интеграция_АСУ_ЕИРЦ_3_0_и_1_0">
+  <!-- Участники (Lifelines) -->
+  <lifeline name="Пользователь" />
+  <lifeline name="Сервис интеграций на стороне АСУ ЕИРЦ 3.0" />
+  <lifeline name="Сервис Web на стороне АСУ ЕИРЦ 3.0" />
+  <lifeline name="PostgerSQL АСУ ЕИРЦ 3.0" />
+  <lifeline name="Kafka кластер" />
+  <lifeline name="ClickHouse на стороне АСУ ЕИРЦ 3.0" />
+  <lifeline name="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" />
+  <lifeline name="Файловое хранилище MinIO на стороне АСУ ЕИРЦ 3.0" />
+  <lifeline name="АСУ ЕИРЦ 1.0" />
+
+  <!-- Сообщения -->
+  <message from="Пользователь" to="Сервис Web на стороне АСУ ЕИРЦ 3.0" name="Совершает операцию на интерфейсе" type="synchCall" />
+
+  <message from="Сервис Web на стороне АСУ ЕИРЦ 3.0" to="PostgerSQL АСУ ЕИРЦ 3.0" name="Передача данных в БД" type="synchCall" />
+  <message from="PostgerSQL АСУ ЕИРЦ 3.0" to="Сервис Web на стороне АСУ ЕИРЦ 3.0" name="Сохранение изменений" type="synchCall" />
+
+  <message from="Сервис интеграций на стороне АСУ ЕИРЦ 3.0" to="Сервис Web на стороне АСУ ЕИРЦ 3.0" name="Отправка данных через брокер" type="synchCall" />
+
+  <message from="Сервис Web на стороне АСУ ЕИРЦ 3.0" to="Kafka кластер" name="Публикация файла с событием в топик {module}_event_sync" type="synchCall" />
+  <message from="Сервис Web на стороне АСУ ЕИРЦ 3.0" to="Kafka кластер" name="Публикация файла с событием в общий топик event_sync" type="synchCall" />
+
+  <message from="Kafka кластер" to="ClickHouse на стороне АСУ ЕИРЦ 3.0" name="Прослушивание топика event_sync" type="synchCall" />
+  <message from="Kafka кластер" to="ClickHouse на стороне АСУ ЕИРЦ 3.0" name="Прослушивание топика event_status" type="synchCall" />
+
+  <message from="Kafka кластер" to="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" name="Прослушивание топиков event_sync, event_status" type="synchCall" />
+
+  <message from="ClickHouse на стороне АСУ ЕИРЦ 3.0" to="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" name="Обращение в БД для сбора измененных данных" type="synchCall" />
+
+  <message from="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" to="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" name="Сбор сообщения на основе события" type="synchCall" />
+
+  <message from="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" to="Файловое хранилище MinIO на стороне АСУ ЕИРЦ 3.0" name="Сохранение сформированного сообщения в бакете" type="synchCall" />
+  <message from="Файловое хранилище MinIO на стороне АСУ ЕИРЦ 3.0" to="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" name="Отправка пути к файлу" type="reply" />
+
+  <message from="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" to="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" name="Сохранение записи в таблице message_log" type="synchCall" />
+
+  <message from="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" to="Kafka кластер" name="Публикация сообщения в топик" type="synchCall" />
+
+  <message from="Kafka кластер" to="АСУ ЕИРЦ 1.0" name="Прослушивание топика" type="synchCall" />
+  <message from="АСУ ЕИРЦ 1.0" to="АСУ ЕИРЦ 1.0" name="Обработка сообщения" type="synchCall" />
+
+  <message from="АСУ ЕИРЦ 1.0" to="Kafka кластер" name="Отправка ответного сообщения в топики для ответов" type="synchCall" />
+
+  <message from="Kafka кластер" to="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" name="Прослушивание топика для ответных сообщений" type="synchCall" />
+  <message from="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" to="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" name="Обработка сообщения" type="synchCall" />
+
+  <message from="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" to="Сервис WebKafkaAdapter на стороне АСУ ЕИРЦ 3.0" name="Сохранение записи в таблицу ответов" type="synchCall" />
+</sequence>
